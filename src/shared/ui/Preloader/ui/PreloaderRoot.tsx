@@ -15,21 +15,21 @@ export function PreloaderRoot({ children }: PreloaderRootProps) {
 
 	const loadingContextValue = useMemo(() => ({ isLoaded }), [isLoaded]);
 
-	// useEffect(() => {
-	// 	console.log('hydrated', performance.now());
+	useEffect(() => {
+		console.log('hydrated', performance.now());
 
-	// 	document.fonts.ready.then(() => {
-	// 		console.log('fonts', performance.now());
-	// 	});
+		// document.fonts.ready.then(() => {
+		// 	console.log('fonts', performance.now());
+		// });
 
-	// 	if (document.readyState === 'complete') {
-	// 		console.log('load already happened');
-	// 	} else {
-	// 		window.addEventListener('load', () => {
-	// 			console.log('load', performance.now());
-	// 		});
-	// 	}
-	// }, []);
+		// if (document.readyState === 'complete') {
+		// 	console.log('load already happened');
+		// } else {
+		// 	window.addEventListener('load', () => {
+		// 		console.log('load', performance.now());
+		// 	});
+		// }
+	}, []);
 
 	useEffect(() => {
 		const progressTimer = setInterval(() => {
